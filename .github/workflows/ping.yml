@@ -1,0 +1,11 @@
+name: Catcher
+on:
+    repository_dispatch:
+        types: [ping]
+jobs:
+    pong:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Pong
+              run: |
+                echo "Workflow triggered by custom event: ${{github.event.client_payload.message}}"
